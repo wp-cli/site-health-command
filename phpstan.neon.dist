@@ -11,10 +11,8 @@ parameters:
   ignoreErrors:
     # johnbillion/wp-compat checks every WordPress symbol against the WordPress 4.9
     # baseline that wp-cli-tests configures, regardless of the versions this package
-    # actually supports. It only recognizes function_exists() and method_exists()
-    # guards, and not on static calls, so it cannot see either the `before_invoke`
-    # check in site-health-command.php that aborts below WordPress 5.2 or the runtime
-    # fallbacks in the command itself.
+    # actually supports. It cannot see the `before_invoke` check in
+    # site-health-command.php that aborts below WordPress 5.2.
     #
     # The entries below match on the message as well as the identifier, naming both the
     # methods and their version, so a call to anything newer keeps being reported.
@@ -27,13 +25,4 @@ parameters:
     -
       identifier: WPCompat.methodNotAvailable
       message: '#^(WP_Debug_Data::(debug_data|get_sizes)|WP_Site_Health::get_tests)\(\) is only available since WordPress version 5\.2\.0\.$#'
-      path: src/SiteHealthCommand.php
-
-    # `WP_Site_Health::get_instance()` is WordPress 5.4, above that check. The
-    # constructor falls back to instantiating the class directly on 5.2 and 5.3, but
-    # wp-compat does not recognize method_exists() guards on static calls, so the call
-    # is still reported.
-    -
-      identifier: WPCompat.methodNotAvailable
-      message: '#^WP_Site_Health::get_instance\(\) is only available since WordPress version 5\.4\.0\.$#'
       path: src/SiteHealthCommand.php
