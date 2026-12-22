@@ -303,8 +303,8 @@ class SiteHealthCommand extends WP_CLI_Command {
 
 			$details = [];
 
-			foreach ( $sections as $section ) {
-				$details = array_merge( $details, $this->get_section_info( $section ) );
+			foreach ( $sections as $section_slug ) {
+				$details = array_merge( $details, $this->get_section_info( $section_slug ) );
 			}
 		} else {
 			$this->validate_section( $section );
