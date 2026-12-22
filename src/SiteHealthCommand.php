@@ -102,8 +102,8 @@ class SiteHealthCommand extends WP_CLI_Command {
 	 *     | Theme Versions    | Security    | recommended | You should remove inactive themes                        |
 	 *     | PHP Version       | Performance | good        | Your site is running the current version of PHP (8.2.18) |
 	 *
-	 * @param string[]                                               $args       Positional arguments. Unused.
-	 * @param array{field?: string, fields?: string, format: string} $assoc_args Associative arguments.
+	 * @param string[]                                                                                               $args       Positional arguments. Unused.
+	 * @param array{check?: string, type?: string, status?: string, label?: string, fields?: string, format: string} $assoc_args Associative arguments.
 	 * @return void
 	 */
 	public function check( $args, $assoc_args ) {
@@ -345,7 +345,7 @@ class SiteHealthCommand extends WP_CLI_Command {
 	 * Returns debug info of the section.
 	 *
 	 * @param string $section Section slug.
-	 * @return array<int, array{field: string, section: string, label: string, value: string, debug: string|null, private: bool, value?: float, debug?: bool}> Info details.
+	 * @return array<int, array{field: string, section: string, label: string, value: mixed, debug: mixed, private: bool}> Info details.
 	 */
 	private function get_section_info( $section ) {
 		$details = [];
