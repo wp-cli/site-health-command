@@ -275,7 +275,7 @@ class SiteHealthCommand extends WP_CLI_Command {
 	 *     | WP_MEMORY_LIMIT     | WP_MEMORY_LIMIT     | 40M       |           |
 	 *     | WP_MAX_MEMORY_LIMIT | WP_MAX_MEMORY_LIMIT | 256M      |           |
 	 *
-	 * @param array{1: string}                                                   $args       Section slug.
+	 * @param array{0?: string}                                                  $args       Section slug.
 	 * @param array{all?: bool, fields?: string, format: string, private?: bool} $assoc_args Associative arguments.
 	 * @return void
 	 */
